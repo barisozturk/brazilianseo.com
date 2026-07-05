@@ -1,0 +1,437 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatsCounter from '../components/StatsCounter';
+import TestimonialCarousel from '../components/TestimonialCarousel';
+import BrazilMap from '../components/BrazilMap';
+import BrazilianWaveDivider from '../components/BrazilianWaveDivider.astro';
+
+const title = 'Brazilian SEO Agency | Expert Brazilian SEO Services';
+const description = 'Brazilian SEO Agency specializing in Brazilian SEO for global brands. Rank #1 on Google Brazil with expert keyword research, .br backlinks & local SEO.';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Brazilian SEO Services',
+  provider: { '@type': 'Organization', name: 'Brazilian SEO Agency' },
+  description: 'Comprehensive Brazilian SEO services including keyword research, local SEO, e-commerce optimization, and Portuguese content strategy for the Brazilian market.',
+  areaServed: { '@type': 'Country', name: 'Brazil' },
+  serviceType: 'Search Engine Optimization',
+};
+
+const brands = [
+  { name: 'LuxeMode', src: '/brands/luxemode.svg' },
+  { name: 'CloudStack', src: '/brands/cloudstack.svg' },
+  { name: 'TropiWear', src: '/brands/tropiwear.svg' },
+  { name: 'NordicFit', src: '/brands/nordicfit.svg' },
+  { name: 'Meridian', src: '/brands/meridian.svg' },
+];
+
+const services = [
+  {
+    title: 'Brazilian Keyword Research',
+    description: 'Deep Portuguese keyword analysis across São Paulo, Rio, and regional markets. We uncover how Brazilians actually search — from "celular" to "consórcio" — not how Google Translate thinks they do.',
+    icon: '🔍',
+  },
+  {
+    title: 'Local SEO (São Paulo, Rio, etc.)',
+    description: 'Google Business Profile optimization, local citations on Brazilian directories, and city-specific landing pages that dominate Local SEO São Paulo and carioca search results.',
+    icon: '📍',
+  },
+  {
+    title: 'E-commerce SEO (Brazil)',
+    description: 'Product schema, Nuvemshop and Shopify optimization, and category page strategies built for Brazilian e-commerce behavior — including Pix payment trust signals and frete grátis positioning.',
+    icon: '🛒',
+  },
+  {
+    title: 'Brazilian Content Strategy',
+    description: 'Culturally resonant Portuguese content that respects regional dialects, Brazilian holidays like Carnaval and Festa Junina, and the informal warmth Brazilians expect from brands.',
+    icon: '✍️',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={serviceSchema}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <svg class="w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#009739"/>
+            <stop offset="50%" stop-color="#FEDB00"/>
+            <stop offset="100%" stop-color="#012169"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="300" fill="url(#heroGrad)" opacity="0.3"/>
+        <circle cx="1200" cy="600" r="400" fill="url(#heroGrad)" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative">
+      <div class="max-w-3xl">
+        <p class="font-sans text-sm font-semibold text-brazil-green uppercase tracking-widest mb-4">
+          São Paulo · Google Brazil · Portuguese SEO
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-text-dark leading-tight mb-6">
+          Brazilian SEO Agency
+        </h1>
+        <p class="font-sans text-lg lg:text-xl text-muted leading-relaxed mb-4 max-w-2xl">
+          We help global brands rank #1 in Brazil — the fastest-growing digital market in Latin America.
+          Our Brazilian SEO strategies turn Google.com.br into your most profitable acquisition channel.
+        </p>
+        <p class="font-sans text-base text-muted leading-relaxed mb-8 max-w-2xl">
+          From enterprise SaaS companies entering São Paulo to e-commerce brands scaling across Rio and Belo Horizonte,
+          our team combines data-driven Portuguese SEO with deep cultural intelligence. We have ranked over 8,000 Brazilian
+          keywords, secured 150+ high-authority .br backlinks, and maintained a 92% client retention rate because our
+          Brazilian SEO delivers measurable Google Brazil ranking improvements — not vanity reports.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center px-8 py-4 bg-accent-red text-white font-sans font-semibold rounded-full hover:bg-accent-red/90 transition-all hover:scale-105 text-center"
+          >
+            Get a Free Brazilian SEO Audit
+          </a>
+          <a
+            href="/case-studies/"
+            class="inline-flex items-center justify-center px-8 py-4 border-2 border-brazil-green text-brazil-green font-sans font-semibold rounded-full hover:bg-brazil-green hover:text-white transition-all text-center"
+          >
+            View Case Studies
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section for additional SEO content -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-8 text-center">
+        Frequently Asked Questions About Brazilian SEO
+      </h2>
+      <div class="space-y-6">
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">What makes Brazilian SEO different from regular SEO?</h3>
+          <p class="font-sans text-muted leading-relaxed">Brazilian SEO requires native Portuguese keyword research, .br backlink acquisition, Google.com.br-specific optimization, and cultural content adaptation. Brazilian search behavior — mobile-first, voice-driven, and regionally diverse — demands strategies built for this market, not translated from English SEO playbooks.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">How long does it take to rank on Google Brazil?</h3>
+          <p class="font-sans text-muted leading-relaxed">Most clients see measurable ranking improvements within 90 days, with significant Google Brazil ranking gains at the six-month mark. Timeline depends on competition, current site authority, and vertical. Our Brazilian SEO audit provides realistic milestones based on your specific competitive landscape.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">Do I need a .com.br domain for Brazilian SEO?</h3>
+          <p class="font-sans text-muted leading-relaxed">Not necessarily. Subdirectory strategies (/br/) with proper hreflang tags and Brazil geo-targeting work well for international brands. However, .br domains and .br backlinks provide additional trust signals on Google.com.br that accelerate ranking improvements for Brazil-focused businesses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BrazilianWaveDivider />
+
+  <!-- Trust Bar -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="font-sans text-center text-sm font-medium text-muted uppercase tracking-wider mb-8">
+        Trusted by 40+ Brands Entering Brazil
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-16 opacity-70">
+        {brands.map((brand) => (
+          <img src={brand.src} alt={`${brand.name} — client of Brazilian SEO Agency`} width="120" height="40" class="h-8 w-auto grayscale hover:grayscale-0 transition-all" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-4">
+          Brazilian SEO Results That Speak for Themselves
+        </h2>
+        <p class="font-sans text-muted max-w-2xl mx-auto">
+          Numbers from real campaigns across the mercado SEO Brasil — not vanity metrics from a dashboard nobody reads.
+        </p>
+      </div>
+      <StatsCounter client:visible />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-4">
+          Our Brazilian SEO Services
+        </h2>
+        <p class="font-sans text-muted max-w-2xl mx-auto">
+          Every service is engineered for Google Brazil ranking — from São Paulo enterprise accounts to Rio e-commerce storefronts.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {services.map((service) => (
+          <div class="service-card p-8 rounded-2xl border border-brazil-green/10 bg-cream">
+            <span class="text-3xl mb-4 block" aria-hidden="true">{service.icon}</span>
+            <h3 class="font-serif text-xl font-bold text-text-dark mb-3">{service.title}</h3>
+            <p class="font-sans text-muted leading-relaxed">{service.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BrazilianWaveDivider flip={true} />
+
+  <!-- Deep Dive -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-8">
+        Why Brazilian SEO Is Different — And Why Most Agencies Get It Wrong
+      </h2>
+
+      <div class="prose-brazil font-sans">
+        <p>
+          Brazil is not just another market where you translate your English keywords into Portuguese and call it a day.
+          Brazilian SEO demands a fundamentally different approach — one rooted in how 215 million people actually use Google,
+          WhatsApp, and social commerce to discover, evaluate, and buy products. When we optimized for "celular" versus
+          "smartphone," our client's click-through rate jumped because Brazilians overwhelmingly prefer the Portuguese term.
+          That single insight — born from native Brazilian keyword research — is the difference between page five and position one.
+        </p>
+
+        <p>
+          Google Brazil (Google.com.br) operates with its own ranking signals, user behavior patterns, and competitive dynamics
+          that diverge sharply from Google.com. The Brazilian search behavior ecosystem is mobile-first: over 75% of searches
+          happen on smartphones, often via voice assistants in Portuguese. Voice search trends in Brazil are accelerating,
+          with queries like "onde comprar tênis barato em São Paulo" replacing typed searches. Your Brazilian SEO strategy
+          must account for conversational Portuguese, regional accents, and the informal register Brazilians use when speaking
+          to their phones.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          The Power of .br Domains and Local Trust Signals
+        </h2>
+
+        <p>
+          One of the most overlooked aspects of SEO Brazil is the authority weight Google assigns to .br TLDs and
+          Brazilian-hosted websites. Building .br backlinks from established publications — Folha de S.Paulo, Estadão,
+          Exame, and niche industry portals — sends powerful trust signals that international domains simply cannot replicate.
+          Our link building campaigns consistently secure placements on high-authority .br domains because we have decade-long
+          relationships with Brazilian journalists, bloggers, and digital PR contacts across São Paulo's media corridor.
+        </p>
+
+        <p>
+          Technical SEO for the Brazilian market also requires careful attention to hreflang implementation, CDN configuration
+          with servers in São Paulo or Rio de Janeiro, and page speed optimization for 4G networks that still dominate outside
+          major metros. When a page takes more than three seconds to load on a Motorola or Samsung mid-range device — the
+          phones most Brazilians actually use — you lose the ranking and the sale. Our technical audits address these realities,
+          not theoretical Lighthouse scores on fiber connections in California.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          Cultural Adaptation: The Heart of Brazilian Content Strategy
+        </h2>
+
+        <p>
+          Brazilian content strategy goes far beyond translation. It requires understanding that a paulistano writes differently
+          than a carioca, that Festa Junina content peaks in June while Carnaval campaigns need to launch in January, and that
+          Brazilians respond to warmth, humor, and authenticity — not corporate stiffness imported from headquarters. Multilingual
+          SEO Portuguese requires choosing between European and Brazilian Portuguese (always Brazilian for this market), adapting
+          idioms, and respecting the cultural values Brazilians hold dear: family, community, football, and celebration.
+        </p>
+
+        <p>
+          E-commerce SEO Brazil presents its own challenges. Platforms like Nuvemshop dominate the SMB space while Shopify
+          gains ground with international brands. Product titles, descriptions, and category structures must align with how
+          Brazilians filter and compare — price in reais (even if you display none on this site), installment payment options
+          (parcelamento), free shipping thresholds (frete grátis), and Pix as a payment method all influence click behavior
+          and conversion rates. We optimize product schema markup, merchant feeds, and category pages to capture high-intent
+          commercial queries across Google Shopping Brazil and organic results.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          Local SEO Across Brazil's Diverse Markets
+        </h2>
+
+        <p>
+          Local SEO São Paulo alone represents a market larger than most European countries. But Belo Horizonte's mining
+          sector, Brasília's government procurement searches, Porto Alegre's Mercosur trade connections, and Recife's
+          Northeastern consumer culture each demand localized strategies. Our Brazilian digital marketing approach maps
+          search volume, competition, and conversion potential across every major metro — then builds city-specific
+          landing pages, Google Business Profiles, and citation networks that dominate local pack results.
+        </p>
+
+        <p>
+          The Brazilian market is growing at a pace that makes early movers win disproportionately. Brands that invest in
+          Brazilian SEO now — while competition remains manageable in many verticals — will own the SERPs when the market
+          matures. Whether you are a luxury fashion house entering Via Parque in São Paulo, a SaaS company targeting
+          Brazilian CTOs, or an e-commerce brand preparing for Black Friday Brasil (which dwarfs American Black Friday in
+          mobile transaction volume), the strategy starts with understanding Brazilian search behavior at a granular level.
+        </p>
+
+        <p>
+          As a dedicated Brazilian SEO agency based in São Paulo, we live this market daily. We track Google Brazil ranking
+          algorithm updates, monitor competitor movements across Portuguese SERPs, and adjust strategies based on real
+          performance data — not generic SEO playbooks written for the US or UK. Tudo bem? We prefer "Vai Brasil!" —
+          because when your Brazilian SEO works, the results speak louder than any pitch deck.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          How Our Brazilian SEO Process Delivers Rankings
+        </h2>
+
+        <p>
+          Every engagement begins with a comprehensive Brazilian SEO audit — not a templated PDF, but a hands-on analysis
+          of your site's technical health, content gaps, backlink profile, and competitive positioning on Google.com.br.
+          We benchmark your current visibility against the top five ranking competitors in your vertical, identifying
+          exactly which keywords drive their traffic and where your opportunity windows exist. This audit becomes the
+          strategic roadmap for everything that follows.
+        </p>
+
+        <p>
+          Phase two focuses on Brazilian keyword research at scale. We don't just export a keyword list from a tool —
+          we manually validate search intent by analyzing SERP composition, click patterns, and seasonal trends.
+          For one fashion client, we discovered that "look trabalho feminino" outperformed "roupa social feminina"
+          by 3:1 in search volume, completely changing their category page strategy. These granular insights separate
+          Brazilian SEO that performs from SEO that merely exists.
+        </p>
+
+        <p>
+          Content production follows a strict native-Portuguese workflow. Our São Paulo-based writers create original
+          content informed by Brazilian search behavior, not translated from English briefs. Every blog post, category
+          description, and landing page passes through cultural review — ensuring references, idioms, and examples
+          resonate with paulistanos, cariocas, and audiences nationwide. Portuguese SEO quality directly correlates
+          with dwell time and engagement signals that Google Brazil uses as ranking factors.
+        </p>
+
+        <p>
+          Link building runs parallel to content production. Our digital PR team pitches Brazilian media outlets with
+          genuinely newsworthy angles — market research, trend reports, executive commentary on Brazilian digital
+          marketing developments. Each earned .br backlink strengthens domain authority in ways that 100 low-quality
+          international links cannot replicate. We track referring domain growth weekly and correlate acquisition
+          with ranking movements on target keywords.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          Industries We Serve With Brazilian SEO
+        </h2>
+
+        <p>
+          Our Brazilian SEO agency works across verticals where Google Brazil ranking directly impacts revenue.
+          E-commerce brands on Nuvemshop and Shopify benefit from product-level optimization and category architecture
+          designed for Brazilian shopping behavior. SaaS companies entering the Brazilian market need informational
+          content in Portuguese that captures the extended B2B research cycle — Brazilian enterprise buyers read
+          extensively before requesting demos. Luxury and fashion brands require culturally nuanced content that
+          reflects São Paulo's sophistication and Rio's lifestyle energy without falling into cliché.
+        </p>
+
+        <p>
+          Financial services, healthcare, education, and travel each carry unique regulatory and trust considerations
+          in Brazil. LGPD compliance content, Reclame Aqui reputation management, and ANVISA-regulated product
+          categories demand SEO strategies that account for YMYL (Your Money Your Life) ranking scrutiny. Our team
+          understands these vertical-specific requirements and builds E-E-A-T signals that satisfy both Google
+          Brazil's quality algorithms and Brazilian consumer expectations.
+        </p>
+
+        <h2 class="font-serif text-2xl font-bold text-text-dark mt-10 mb-4">
+          The Competitive Advantage of São Paulo-Based Expertise
+        </h2>
+
+        <p>
+          Location matters in Brazilian SEO more than most international agencies admit. Being based on Av. Paulista
+          means our team experiences the same search behavior, device usage patterns, and cultural moments as your
+          Brazilian customers. We know when Carnaval traffic spikes begin because we see the city transform. We
+          understand Black Friday Brasil logistics because we shop the same platforms. This embedded market knowledge
+          cannot be replicated by remote teams checking Brazil off a global market list.
+        </p>
+
+        <p>
+          Our multilingual SEO Portuguese capabilities serve international clients who need English communication
+          with Portuguese execution. Strategy calls in English, deliverables optimized for Google.com.br in native
+          Brazilian Portuguese, reporting that connects ranking data to business outcomes. Whether your headquarters
+          sits in London, New York, or Berlin, you get a Brazilian SEO partner who bridges both worlds — delivering
+          the cultural authenticity Brazilian search demands with the professional communication global enterprises
+          expect. Mercado SEO Brasil awaits. Vai Brasil!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-4">
+          Brazilian SEO Across Key Markets
+        </h2>
+        <p class="font-sans text-muted max-w-2xl mx-auto">
+          Hover over each city to explore search volume and market opportunity. Your Brazilian SEO strategy should start where your customers search.
+        </p>
+      </div>
+      <BrazilMap client:visible />
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-8 text-center">
+        Frequently Asked Questions About Brazilian SEO
+      </h2>
+      <div class="space-y-6">
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">What makes Brazilian SEO different from regular SEO?</h3>
+          <p class="font-sans text-muted leading-relaxed">Brazilian SEO requires native Portuguese keyword research, .br backlink acquisition, Google.com.br-specific optimization, and cultural content adaptation. Brazilian search behavior — mobile-first, voice-driven, and regionally diverse — demands strategies built for this market, not translated from English SEO playbooks.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">How long does it take to rank on Google Brazil?</h3>
+          <p class="font-sans text-muted leading-relaxed">Most clients see measurable ranking improvements within 90 days, with significant Google Brazil ranking gains at the six-month mark. Timeline depends on competition, current site authority, and vertical. Our Brazilian SEO audit provides realistic milestones based on your specific competitive landscape.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-brazil-green/10 bg-cream">
+          <h3 class="font-serif text-lg font-bold text-text-dark mb-2">Do I need a .com.br domain for Brazilian SEO?</h3>
+          <p class="font-sans text-muted leading-relaxed">Not necessarily. Subdirectory strategies (/br/) with proper hreflang tags and Brazil geo-targeting work well for international brands. However, .br domains and .br backlinks provide additional trust signals on Google.com.br that accelerate ranking improvements for Brazil-focused businesses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BrazilianWaveDivider />
+
+  <!-- Testimonials -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="font-serif text-3xl lg:text-4xl font-bold text-text-dark mb-4">
+          What Our Clients Say About Brazilian SEO
+        </h2>
+        <p class="font-sans text-muted max-w-2xl mx-auto">
+          Global CMOs and Brazilian marketing directors share how our Brazilian SEO agency transformed their
+          visibility on Google Brazil — from invisible page-five rankings to dominant position-one results
+          across São Paulo, Rio de Janeiro, and nationwide Portuguese search.
+        </p>
+      </div>
+      <TestimonialCarousel client:visible />
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 lg:py-24 bg-brazil-blue relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <svg class="w-full h-full" viewBox="0 0 1440 400">
+        <path d="M0,200 Q360,100 720,200 T1440,200 L1440,400 L0,400 Z" fill="#009739"/>
+      </svg>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+      <h2 class="font-serif text-3xl lg:text-5xl font-bold text-white mb-6">
+        Ready to Conquer the Brazilian Market?
+      </h2>
+      <p class="font-sans text-lg text-white/80 mb-8 max-w-2xl mx-auto">
+        Join the global brands already ranking #1 on Google Brazil. Our Brazilian SEO audit reveals exactly where you stand — and the fastest path to the top.
+      </p>
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center px-10 py-4 bg-accent-red text-white font-sans font-semibold rounded-full hover:bg-accent-red/90 transition-all hover:scale-105 text-lg"
+      >
+        Get Your Free Brazilian SEO Audit
+      </a>
+    </div>
+  </section>
+</BaseLayout>

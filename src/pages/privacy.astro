@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacy Policy | Brazilian SEO Agency';
+const description = 'Privacy Policy for Brazilian SEO Agency. GDPR-compliant data handling for visitors and clients. Learn how we protect your personal information.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy/' },
+  ]}
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose-brazil">
+      <h1 class="font-serif text-4xl font-bold text-text-dark mb-8">Privacy Policy</h1>
+      <p class="font-sans text-sm text-muted mb-8">Last updated: January 1, 2026</p>
+
+      <h2>1. Introduction</h2>
+      <p>Brazilian SEO Agency ("we," "us," or "our") operates brazilianseo.com. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our Brazilian SEO services. We are committed to GDPR compliance and protecting the privacy rights of all visitors, including those in the European Union and Brazil (LGPD).</p>
+
+      <h2>2. Information We Collect</h2>
+      <p>We may collect personal information that you voluntarily provide when filling out contact forms, including your full name, company name, website URL, target market preferences, and project goals. We also automatically collect certain technical data through cookies and analytics tools, such as IP address, browser type, device information, pages visited, and referring URLs.</p>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We use collected information to respond to inquiries, deliver Brazilian SEO audits and services, improve our website, send relevant communications (with your consent), and comply with legal obligations. We do not sell your personal data to third parties.</p>
+
+      <h2>4. Legal Basis for Processing (GDPR)</h2>
+      <p>For EU residents, we process personal data based on: (a) your consent when submitting forms; (b) legitimate interests in operating and improving our business; (c) contractual necessity when providing services; and (d) legal compliance where required.</p>
+
+      <h2>5. Data Retention</h2>
+      <p>We retain contact form submissions for up to three years unless a longer period is required for ongoing service relationships or legal compliance. Analytics data is retained in aggregated form for up to 26 months.</p>
+
+      <h2>6. Your Rights</h2>
+      <p>Under GDPR and LGPD, you have the right to access, rectify, erase, restrict processing, data portability, and object to processing of your personal data. You may also withdraw consent at any time. To exercise these rights, contact us at hello@brazilianseo.com.</p>
+
+      <h2>7. Data Security</h2>
+      <p>We implement appropriate technical and organizational measures to protect your personal information, including encryption in transit (HTTPS), access controls, and secure form processing through Formspree.</p>
+
+      <h2>8. Third-Party Services</h2>
+      <p>We use third-party services including Formspree (form processing) and analytics providers. These services have their own privacy policies governing data they process on our behalf.</p>
+
+      <h2>9. International Transfers</h2>
+      <p>Your data may be processed in Brazil and other countries. Where data is transferred outside the EEA, we ensure appropriate safeguards are in place, including standard contractual clauses where applicable.</p>
+
+      <h2>10. Contact Us</h2>
+      <p>For privacy-related inquiries: Brazilian SEO Agency, Av. Paulista, 1374, Bela Vista, São Paulo, SP 01310-100, Brazil. Email: hello@brazilianseo.com.</p>
+    </div>
+  </section>
+</BaseLayout>

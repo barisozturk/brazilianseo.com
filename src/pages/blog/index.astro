@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = await getCollection('blog');
+const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const title = 'Brazilian SEO Blog | Insights & Strategies';
+const description = 'Expert Brazilian SEO blog covering Google Brazil ranking factors, .br backlinks, local SEO São Paulo, e-commerce SEO Brazil, and Portuguese keyword research.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+  ]}
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-6">
+          Brazilian SEO Blog
+        </h1>
+        <p class="font-sans text-lg text-muted leading-relaxed">
+          Deep dives into Brazilian search behavior, Google Brazil ranking strategies, and the cultural nuances
+          that separate winning Portuguese SEO campaigns from expensive failures.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sorted.map((post) => (
+          <a
+            href={`/blog/${post.id}/`}
+            class="group block bg-white rounded-2xl border border-brazil-green/10 overflow-hidden hover:glow-green transition-all"
+          >
+            <div class="h-2 gradient-brazil" />
+            <div class="p-6">
+              <time datetime={post.data.pubDate.toISOString()} class="font-sans text-xs text-muted">
+                {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              <h2 class="font-serif text-lg font-bold text-text-dark group-hover:text-brazil-green transition-colors mt-2 mb-3">
+                {post.data.title}
+              </h2>
+              <p class="font-sans text-sm text-muted leading-relaxed line-clamp-3">{post.data.description}</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="font-sans text-xs px-2 py-1 bg-brazil-green/10 text-brazil-green rounded-full">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

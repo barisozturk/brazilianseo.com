@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const caseStudies = await getCollection('case-studies');
+const sorted = caseStudies.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const title = 'Brazilian SEO Case Studies | Proven Results';
+const description = 'Explore Brazilian SEO case studies showing how we helped brands rank #1 on Google Brazil. E-commerce, SaaS, and enterprise results from our São Paulo agency.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Case Studies', url: '/case-studies/' },
+  ]}
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-6">
+          Brazilian SEO Case Studies
+        </h1>
+        <p class="font-sans text-lg text-muted leading-relaxed">
+          Real campaigns, real Google Brazil ranking improvements. See how our Brazilian SEO strategies
+          transformed organic visibility for e-commerce and SaaS brands entering the mercado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {sorted.map((study) => (
+          <a
+            href={`/case-studies/${study.id}/`}
+            class="group block bg-white rounded-2xl border border-brazil-green/10 overflow-hidden hover:glow-green transition-all"
+          >
+            <div class="h-2 gradient-brazil" />
+            <div class="p-8">
+              <p class="font-sans text-xs font-semibold text-brazil-green uppercase tracking-wider mb-2">
+                {study.data.industry}
+              </p>
+              <h2 class="font-serif text-xl font-bold text-text-dark group-hover:text-brazil-green transition-colors mb-3">
+                {study.data.title}
+              </h2>
+              <p class="font-sans text-muted text-sm leading-relaxed mb-4">{study.data.description}</p>
+              <div class="flex gap-4 text-sm">
+                <span class="font-sans text-brazil-green font-semibold">{study.data.results.traffic} traffic</span>
+                <span class="font-sans text-brazil-blue font-semibold">{study.data.results.rankings} rankings</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

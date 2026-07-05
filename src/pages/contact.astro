@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm';
+
+const title = 'Contact Brazilian SEO Agency | Free SEO Audit';
+const description = 'Contact our Brazilian SEO Agency for a free audit. Tell us your goals for Brazil, LATAM, or global markets. São Paulo-based team, English & Portuguese.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact/' },
+  ]}
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <div>
+          <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-6">
+            Let's Talk Brazilian SEO
+          </h1>
+          <p class="font-sans text-lg text-muted leading-relaxed mb-8">
+            Tudo bem? Whether you're entering Brazil for the first time or scaling an existing Portuguese SEO strategy,
+            our São Paulo team is ready to help. Fill out the form and we'll send a tailored Brazilian SEO audit within 48 hours.
+          </p>
+
+          <div class="space-y-6 mb-10">
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-brazil-green shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <p class="font-sans font-semibold text-text-dark">São Paulo Office</p>
+                <p class="font-sans text-muted text-sm">Av. Paulista, 1374 — Bela Vista, SP 01310-100</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-brazil-green shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                <p class="font-sans font-semibold text-text-dark">Email</p>
+                <p class="font-sans text-muted text-sm">hello@brazilianseo.com</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-brazil-green shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <p class="font-sans font-semibold text-text-dark">Response Time</p>
+                <p class="font-sans text-muted text-sm">Within one business day (BRT, UTC-3)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual calendar widget -->
+          <div class="bg-white rounded-2xl border border-brazil-green/10 p-6 glow-green">
+            <div class="flex items-center gap-3 mb-4">
+              <svg class="w-6 h-6 text-brazil-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <h2 class="font-serif text-xl font-bold text-text-dark">Schedule a Discovery Call</h2>
+            </div>
+            <div class="grid grid-cols-7 gap-1 mb-4">
+              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                <div class="text-center font-sans text-xs text-muted py-1">{day}</div>
+              ))}
+              {Array.from({ length: 28 }, (_, i) => {
+                const available = [3, 4, 5, 10, 11, 12, 17, 18, 19, 24, 25].includes(i + 1);
+                return (
+                  <div
+                    class={`text-center font-sans text-sm py-2 rounded-lg ${
+                      available
+                        ? 'bg-brazil-green/10 text-brazil-green font-semibold cursor-pointer hover:bg-brazil-green hover:text-white transition-colors'
+                        : 'text-muted/40'
+                    }`}
+                  >
+                    {i + 1}
+                  </div>
+                );
+              })}
+            </div>
+            <p class="font-sans text-xs text-muted text-center">
+              Green dates show availability — submit the form to confirm your slot.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-brazil-green/10 p-8 lg:p-10 glow-green">
+          <h2 class="font-serif text-2xl font-bold text-text-dark mb-6">Send Us a Message</h2>
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

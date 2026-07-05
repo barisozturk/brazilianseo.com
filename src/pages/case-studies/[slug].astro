@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyTimeline from '../../components/CaseStudyTimeline';
+import ResultsGraph from '../../components/ResultsGraph';
+import BrazilianWaveDivider from '../../components/BrazilianWaveDivider.astro';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('case-studies');
+  return studies.map((study) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+
+const title = `${study.data.title} | Brazilian SEO Case Study`;
+const description = study.data.description;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Case Studies', url: '/case-studies/' },
+    { name: study.data.title, url: `/case-studies/${study.id}/` },
+  ]}
+>
+  <article>
+    <section class="py-16 lg:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="font-sans text-sm font-semibold text-brazil-green uppercase tracking-wider mb-4">
+          {study.data.industry} · {study.data.duration}
+        </p>
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-6">
+          {study.data.title}
+        </h1>
+        <p class="font-sans text-lg text-muted leading-relaxed mb-8">{study.data.description}</p>
+
+        <div class="grid grid-cols-3 gap-4 mb-12">
+          <div class="text-center p-4 bg-white rounded-xl border border-brazil-green/10">
+            <p class="font-serif text-2xl font-bold text-brazil-green">{study.data.results.traffic}</p>
+            <p class="font-sans text-xs text-muted mt-1">Organic Traffic</p>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl border border-brazil-green/10">
+            <p class="font-serif text-2xl font-bold text-brazil-green">{study.data.results.rankings}</p>
+            <p class="font-sans text-xs text-muted mt-1">Keyword Rankings</p>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl border border-brazil-green/10">
+            <p class="font-serif text-2xl font-bold text-brazil-green">{study.data.results.conversions}</p>
+            <p class="font-sans text-xs text-muted mt-1">Conversions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <BrazilianWaveDivider />
+
+    <section class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose-brazil">
+        <Content />
+      </div>
+    </section>
+
+    <section class="py-8">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-bold text-text-dark mb-4 text-center">Execution Timeline</h2>
+        <CaseStudyTimeline client:visible />
+      </div>
+    </section>
+
+    <section class="py-8 pb-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-bold text-text-dark mb-4 text-center">Results Overview</h2>
+        <ResultsGraph client:visible />
+      </div>
+    </section>
+
+    <section class="py-16 bg-brazil-blue text-center">
+      <div class="max-w-2xl mx-auto px-4">
+        <h2 class="font-serif text-3xl font-bold text-white mb-4">Want Similar Brazilian SEO Results?</h2>
+        <a href="/contact/" class="inline-flex px-8 py-4 bg-accent-red text-white font-sans font-semibold rounded-full hover:bg-accent-red/90 transition-all">
+          Get a Free Audit
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

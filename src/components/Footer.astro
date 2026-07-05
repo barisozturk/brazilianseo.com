@@ -1,0 +1,67 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  services: [
+    { href: '/', label: 'Brazilian SEO Services' },
+    { href: '/case-studies/', label: 'Case Studies' },
+    { href: '/blog/', label: 'SEO Blog' },
+    { href: '/contact/', label: 'Contact Us' },
+  ],
+  legal: [
+    { href: '/privacy/', label: 'Privacy Policy' },
+    { href: '/terms/', label: 'Terms of Service' },
+    { href: '/cookies/', label: 'Cookie Policy' },
+  ],
+};
+---
+
+<footer class="bg-brazil-blue text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="lg:col-span-2">
+        <img src="/logo-light.svg" alt="Brazilian SEO Agency" width="220" height="33" class="h-10 w-auto mb-6" />
+        <p class="font-sans text-white/70 text-sm leading-relaxed max-w-md">
+          São Paulo's boutique Brazilian SEO agency helping global brands rank #1 on Google Brazil.
+          From keyword research to .br link building — we know the mercado.
+        </p>
+        <p class="font-sans text-brazil-yellow text-sm mt-4 font-medium">Vai Brasil! 🇧🇷</p>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-lg font-semibold mb-4 text-brazil-yellow">Explore</h3>
+        <ul class="space-y-3">
+          {footerLinks.services.map((link) => (
+            <li>
+              <a href={link.href} class="font-sans text-sm text-white/70 hover:text-white transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-lg font-semibold mb-4 text-brazil-yellow">Legal</h3>
+        <ul class="space-y-3">
+          {footerLinks.legal.map((link) => (
+            <li>
+              <a href={link.href} class="font-sans text-sm text-white/70 hover:text-white transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="font-sans text-sm text-white/50">
+        © {currentYear} Brazilian SEO Agency. All rights reserved.
+      </p>
+      <p class="font-sans text-sm text-white/50">
+        Av. Paulista, 1374 — Bela Vista, São Paulo — SP, 01310-100, Brazil
+      </p>
+    </div>
+  </div>
+</footer>

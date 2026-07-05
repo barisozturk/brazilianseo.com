@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Terms of Service | Brazilian SEO Agency';
+const description = 'Terms of Service for Brazilian SEO Agency. Service terms, client responsibilities, and legal agreements for our Brazilian SEO and digital marketing services.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Terms of Service', url: '/terms/' },
+  ]}
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose-brazil">
+      <h1 class="font-serif text-4xl font-bold text-text-dark mb-8">Terms of Service</h1>
+      <p class="font-sans text-sm text-muted mb-8">Last updated: January 1, 2026</p>
+
+      <h2>1. Agreement to Terms</h2>
+      <p>By accessing brazilianseo.com or engaging Brazilian SEO Agency for services, you agree to these Terms of Service. If you disagree with any part of these terms, you may not access our website or use our services.</p>
+
+      <h2>2. Services Description</h2>
+      <p>Brazilian SEO Agency provides search engine optimization services focused on the Brazilian market, including keyword research, content strategy, technical SEO, link building, local SEO, and e-commerce optimization. Specific deliverables, timelines, and scope are defined in individual service agreements.</p>
+
+      <h2>3. Client Responsibilities</h2>
+      <p>Clients agree to provide timely access to websites, analytics accounts, and necessary materials. Clients are responsible for ensuring they have rights to all content provided for optimization. Delays in client deliverables may affect project timelines.</p>
+
+      <h2>4. Intellectual Property</h2>
+      <p>Upon full payment, clients receive ownership of custom content created specifically for their project. Brazilian SEO Agency retains rights to methodologies, tools, templates, and general knowledge. We may showcase anonymized results in case studies and marketing materials unless otherwise agreed in writing.</p>
+
+      <h2>5. Performance Disclaimer</h2>
+      <p>SEO results depend on numerous factors including search engine algorithms, competition, and market conditions. While we apply industry best practices for Google Brazil ranking, we do not guarantee specific rankings, traffic levels, or revenue outcomes.</p>
+
+      <h2>6. Payment Terms</h2>
+      <p>Payment terms are specified in individual service agreements. Late payments may result in suspension of services. All fees are exclusive of applicable taxes unless stated otherwise.</p>
+
+      <h2>7. Confidentiality</h2>
+      <p>Both parties agree to maintain confidentiality of proprietary information shared during the engagement. This obligation survives termination of the service agreement.</p>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, Brazilian SEO Agency's liability is limited to the fees paid for the specific service giving rise to the claim. We are not liable for indirect, incidental, or consequential damages.</p>
+
+      <h2>9. Termination</h2>
+      <p>Either party may terminate services with written notice as specified in the service agreement. Upon termination, clients receive all completed deliverables for which payment has been received.</p>
+
+      <h2>10. Governing Law</h2>
+      <p>These terms are governed by the laws of Brazil, with jurisdiction in São Paulo. Disputes shall first be addressed through good-faith negotiation before pursuing legal remedies.</p>
+
+      <h2>11. Contact</h2>
+      <p>Questions about these terms: hello@brazilianseo.com. Brazilian SEO Agency, Av. Paulista, 1374, Bela Vista, São Paulo, SP 01310-100, Brazil.</p>
+    </div>
+  </section>
+</BaseLayout>
