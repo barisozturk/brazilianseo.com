@@ -1,9 +1,36 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle } from 'lucide-react';
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setSubmitting(true);
+    setError(false);
+    try {
+      const res = await fetch('https://formspree.io/f/xqenglqv', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+        form.reset();
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   const [focused, setFocused] = useState<string | null>(null);
 
   if (submitted) {
@@ -28,7 +55,7 @@ export default function ContactForm() {
       action="https://formspree.io/f/xqenglqv"
       method="POST"
       className="space-y-6"
-      onSubmit={() => setSubmitted(true)}
+      onSubmit={handleSubmit}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
@@ -118,8 +145,14 @@ export default function ContactForm() {
         />
       </div>
 
+
+      {error && (
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          Something went wrong sending that. Please try again, or email us directly.
+        </p>
+      )}
       <motion.button
-        whileHover={{ scale: 1.02 }}
+        disabled={submitting} whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         type="submit"
         className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-accent-red text-white font-sans font-semibold rounded-xl hover:bg-accent-red/90 transition-colors"
