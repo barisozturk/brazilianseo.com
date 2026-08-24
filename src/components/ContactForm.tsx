@@ -58,96 +58,44 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
     >
       <input type="hidden" name="_formsource" value="brazilianseo.com" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="name" className="block font-sans text-sm font-medium text-text-dark mb-2">
-            Full Name
-          </label>
-          <motion.input
-            whileFocus={{ scale: 1.01 }}
-            type="text"
-            id="name"
-            name="name"
-            required
-            className={inputClass('name')}
-            onFocus={() => setFocused('name')}
-            onBlur={() => setFocused(null)}
-            placeholder="Your full name"
-          />
-        </div>
-        <div>
-          <label htmlFor="company" className="block font-sans text-sm font-medium text-text-dark mb-2">
-            Company
-          </label>
-          <motion.input
-            whileFocus={{ scale: 1.01 }}
-            type="text"
-            id="company"
-            name="company"
-            required
-            className={inputClass('company')}
-            onFocus={() => setFocused('company')}
-            onBlur={() => setFocused(null)}
-            placeholder="Your company name"
-          />
-        </div>
-      </div>
 
       <div>
-        <label htmlFor="website" className="block font-sans text-sm font-medium text-text-dark mb-2">
-          Website
-        </label>
-        <motion.input
-          whileFocus={{ scale: 1.01 }}
-          type="url"
-          id="website"
-          name="website"
+        <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
           required
-          className={inputClass('website')}
-          onFocus={() => setFocused('website')}
+          className={inputClass('name')}
+          onFocus={() => setFocused('name')}
           onBlur={() => setFocused(null)}
-          placeholder="https://yourwebsite.com"
+        />
+      </div>
+      <div>
+        <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          className={inputClass('email')}
+          onFocus={() => setFocused('email')}
+          onBlur={() => setFocused(null)}
+        />
+      </div>
+      <div>
+        <label htmlFor="message" className="block text-sm font-medium mb-2">Message (optional)</label>
+        <textarea
+          id="message"
+          name="message"
+          rows={4}
+          className={inputClass('message')}
+          onFocus={() => setFocused('message')}
+          onBlur={() => setFocused(null)}
         />
       </div>
 
-      <div>
-        <label htmlFor="market" className="block font-sans text-sm font-medium text-text-dark mb-2">
-          Target Market
-        </label>
-        <select
-          id="market"
-          name="market"
-          required
-          className={inputClass('market')}
-          onFocus={() => setFocused('market')}
-          onBlur={() => setFocused(null)}
-        >
-          <option value="">Select your target market</option>
-          <option value="Brazil">Brazil</option>
-          <option value="LATAM">LATAM</option>
-          <option value="Global">Global</option>
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="goal" className="block font-sans text-sm font-medium text-text-dark mb-2">
-          Goal
-        </label>
-        <motion.textarea
-          whileFocus={{ scale: 1.005 }}
-          id="goal"
-          name="goal"
-          required
-          rows={5}
-          className={inputClass('goal')}
-          onFocus={() => setFocused('goal')}
-          onBlur={() => setFocused(null)}
-          placeholder="Tell us about your Brazilian SEO goals — rankings, traffic, market entry..."
-        />
-      </div>
-
-
-      {error && (
+{error && (
         <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           Something went wrong sending that. Please try again, or email us directly.
         </p>
